@@ -48,7 +48,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
     <a class="brand" href="#home">Simone Crivellaro</a>
     <nav aria-label="Sezioni">
       <a href="#progetti" data-go="progetti">Progetti</a>
-      <a href="#programmi" data-go="programmi">Programmi</a>
+      <a href="#programmi" data-go="programmi">Programmi e utility</a>
     </nav>
   </div>
 </header>
@@ -71,12 +71,13 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 <section class="hero" id="inizio" data-v="home">
   <div class="wrap hg">
     <div class="ht">
-      <h1>Chi sono</h1>
+      <p class="kick">Chi sono</p>
+      <h1>Simone Crivellaro</h1>
       <p class="lead" style="margin-bottom:22px">Progettista meccanico, con esperienza nello sviluppo di strumenti per SolidWorks e PDM.</p>
       <p>In SolidWorks seguo il progetto per intero: tavole per la produzione, distinte e, se serve, fino ai render.</p>
       <p>Un progetto non finisce con il 3D: va tradotto in realtà, e lungo la strada ogni ingranaggio aziendale può incepparsi.</p>
       <p>Per questo ho unito la progettazione alla programmazione: add-in e servizi collegati a SolidWorks e al gestionale. Una comunicazione snella tra reparti e fornitori è sinonimo di efficienza.</p>
-      <div class="cta cta2"><a class="btn g" href="#progetti"><b>Progetti</b><small>9</small></a><a class="btn g" href="#programmi"><b>Programmi e utility</b><small>10</small></a></div>
+      <div class="cta cta2"><a class="btn g" href="#progetti"><b>Progetti</b></a><a class="btn g" href="#programmi"><b>Programmi e utility</b></a></div>
     </div>
     <figure class="hi"><img src="img/stufa-bronzo.jpg" alt="Render di una stufa a pellet a colonna color bronzo in un soggiorno"><figcaption>Stufa a pellet, render di prodotto</figcaption></figure>
   </div>
@@ -434,6 +435,8 @@ a:focus-visible,button:focus-visible,.card:focus-visible,.ah:focus-visible,.pi:f
 #pdet .dh{margin-bottom:2px!important}#pdet .dsub{margin:0 0 4px 42px;color:var(--soft);font-size:14px}
 .pmain #pdet{margin:0}
 @media(max-width:860px){.pl{grid-template-columns:minmax(0,1fr);gap:14px}.pside{position:sticky;top:54px;z-index:5;background:var(--alt);padding:6px 0}.pside ol{display:flex;overflow-x:auto;border-left:0;border-bottom:1px solid var(--line);gap:0}.pside ol li{flex:none}.pside ol button{border-left:0;border-bottom:2px solid transparent;margin:0 0 -1px;white-space:nowrap;padding:8px 10px}.pside ol button[aria-current]{border-bottom-color:var(--acc)}.pback{margin-bottom:2px}}
+@media(max-width:860px){#inizio .hi{order:2;margin-top:24px}}
+#inizio .kick{margin-bottom:6px}
 </style>
 <script>
 {
@@ -458,7 +461,7 @@ const P=[
  {id:'vetrinetta',t:'Vetrinetta in lamiera',y:2017,c:'prodotti',d:'Vetrinetta espositiva in lamiera con ante in vetro.',im:['vetrinetta']},
 ];
 const C=[['tutti','Tutti'],['stoccaggio','Stoccaggio industriale'],['prodotti','Prodotti e macchine']];
-const L={stoccaggio:'Stoccaggio',prodotti:'Prodotto',modellazione:'Studio'};
+const L={stoccaggio:'Struttura',prodotti:'Prodotto',modellazione:'Studio'};
 const grid=document.getElementById('grid'),fil=document.getElementById('filters');
 let cur='tutti';
 if(fil)fil.innerHTML=C.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
