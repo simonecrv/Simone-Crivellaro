@@ -47,8 +47,8 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
   <div class="wrap">
     <a class="brand" href="#home">Simone Crivellaro<span>.</span></a>
     <nav aria-label="Sezioni">
-      <a href="#progetti" data-go="progetti">Progetti</a>
-      <a href="#programmi" data-go="programmi">Programmi</a>
+      <a href="#progetti" data-go="progetti"><b>Progetti</b><small>9 progetti di prodotto</small></a>
+      <a href="#programmi" data-go="programmi"><b>Programmi e utility</b><small>10 strumenti software</small></a>
       
     </nav>
   </div>
@@ -72,10 +72,11 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 <section class="hero" id="inizio" data-v="home">
   <div class="wrap hg">
     <div class="ht">
-      <p class="kick">Progettista meccanico · SolidWorks e PDM</p>
-      <h1>Progettazione meccanica e automazione dell'ufficio tecnico</h1>
-      
-      <div class="cta cta2"><a class="btn g" href="#progetti"><b>Progetti</b><small>9 progetti di prodotto</small></a><a class="btn g" href="#programmi"><b>Programmi e utility</b><small>10 strumenti software</small></a><a class="btn g" href="#contatti"><b>Contatti</b><small>email e LinkedIn</small></a></div>
+      <h1>Chi sono</h1>
+      <p class="lead" style="margin-bottom:22px">Progettista meccanico, con esperienza nello sviluppo di strumenti per SolidWorks e PDM.</p>
+      <p>In SolidWorks seguo tutto il progetto: dalla modellazione di parti e assiemi alla lamiera, fino alla messa in tavola e ai render fotorealistici. Ho lavorato spesso su prodotti configurabili e macchine complete, curando ogni particolare fino alle tavole per la produzione.</p>
+      <p>Lavorando ogni giorno in ufficio tecnico ho capito che un progetto non finisce con il 3D. Tra il modello e il prodotto finito ci sono codici, tavole, distinte, revisioni, ordini ai fornitori e comunicazioni tra reparti: tanti passaggi da seguire e gestire bene, e ognuno può diventare un intoppo.</p>
+      <p>Per questo negli ultimi anni ho unito la progettazione alla programmazione: macro e add-in per SolidWorks, strumenti collegati al vault PDM e al gestionale, servizi per l'ufficio tecnico. L'obiettivo è eliminare, o ridurre al minimo, ogni possibile intoppo, perché il prodotto arrivi alla realizzazione completo sotto ogni aspetto.</p>
     </div>
     <figure class="hi"><img src="img/stufa-bronzo.jpg" alt="Render di una stufa a pellet a colonna color bronzo in un soggiorno"><figcaption>Stufa a pellet, render di prodotto · 2026</figcaption></figure>
   </div>
@@ -196,20 +197,9 @@ pre{background:#0c1117;color:#d7dee6;padding:16px;border-radius:8px;font:13px/1.
 .skills li{background:var(--alt);padding:4px 12px;border-radius:999px;font-size:14px}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="chi-sono" data-v="home">
-  <div class="wrap about">
-    <div>
-      <h2>Chi sono</h2>
-      <p class="lead" style="margin-bottom:22px">Progettista meccanico, con esperienza nello sviluppo di strumenti per SolidWorks e PDM.</p>
-      <p>In SolidWorks seguo tutto il progetto: dalla modellazione di parti e assiemi alla lamiera, fino alla messa in tavola e ai render fotorealistici. Ho lavorato spesso su prodotti configurabili e macchine complete, curando ogni particolare fino alle tavole per la produzione.</p>
-      <p>Lavorando ogni giorno in ufficio tecnico ho capito che un progetto non finisce con il 3D. Tra il modello e il prodotto finito ci sono codici, tavole, distinte, revisioni, ordini ai fornitori e comunicazioni tra reparti: tanti passaggi da seguire e gestire bene, e ognuno può diventare un intoppo.</p>
-      <p>Per questo negli ultimi anni ho unito la progettazione alla programmazione: macro e add-in per SolidWorks, strumenti collegati al vault PDM e al gestionale, servizi per l'ufficio tecnico. L'obiettivo è eliminare, o ridurre al minimo, ogni possibile intoppo, perché il prodotto arrivi alla realizzazione completo sotto ogni aspetto.</p>
-    </div>
 
-  </div>
-</section>
 
-<section id="contatti" data-v="home">
+<section id="contatti">
   <div class="wrap">
     <h2>Contatti</h2>
     <p class="lead">Disponibile per progettazione meccanica, render di prodotto e sviluppo di programmi e utility per SolidWorks, PDM e ufficio tecnico.</p>
@@ -418,6 +408,17 @@ a:focus-visible,button:focus-visible,.card:focus-visible,.ah:focus-visible,.pi:f
 .cta2 .btn b{font-size:16px;font-weight:600}.cta2 .btn small{font-size:13px;font-weight:400;color:var(--soft)}
 .cta2 .btn:hover small{color:inherit;opacity:.8}
 @media(max-width:560px){.cta2 .btn{flex:1 1 100%}}
+.top nav a{display:flex;flex-direction:column;line-height:1.2;padding:8px 12px}
+.top nav a b{font-weight:600;font-size:14.5px;color:var(--ink)}.top nav a small{font-size:12px;color:var(--soft);font-weight:400}
+.top nav a[aria-current=page]{box-shadow:inset 0 -2px 0 var(--acc)}
+#inizio .ht h1{font-size:clamp(30px,3.4vw,44px);margin:0 0 8px}
+#inizio .ht p{font-size:16.5px;margin:0 0 12px}
+#inizio .ht .lead{font-size:18px}
+#inizio .hg{align-items:center}
+@media(max-width:560px){.top nav a{padding:6px 7px}.top nav a b{font-size:13.5px}.top nav a small{font-size:11px}}
+#inizio .ht p{color:var(--ink);max-width:none}#inizio .ht{max-width:none}#inizio .ht .lead{color:var(--soft)}
+@media(min-width:861px){#inizio .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
+@media(max-width:560px){.top nav a small{display:none}.top nav a{padding:10px 8px}}
 </style>
 <script>
 {
