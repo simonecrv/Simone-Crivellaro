@@ -46,6 +46,10 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 <header class="top">
   <div class="wrap">
     <a class="brand" href="#home">Simone Crivellaro</a>
+    <nav aria-label="Sezioni">
+      <a href="#progetti" data-go="progetti">Progetti</a>
+      <a href="#programmi" data-go="programmi">Programmi</a>
+    </nav>
   </div>
 </header>
 
@@ -415,6 +419,7 @@ a:focus-visible,button:focus-visible,.card:focus-visible,.ah:focus-visible,.pi:f
 #inizio .ht p{color:var(--ink);max-width:none}#inizio .ht{max-width:none}#inizio .ht .lead{color:var(--soft)}
 @media(min-width:861px){#inizio .hg{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr)}}
 @media(max-width:560px){.top nav a small{display:none}.top nav a{padding:10px 8px}}
+.top nav a{display:block;padding:10px 12px;line-height:1.2}
 </style>
 <script>
 {
@@ -480,6 +485,7 @@ document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;i
 const V=['home','progetti','programmi'];
 function show(){let h=location.hash.slice(1);let v=V.includes(h)?h:(h==='software'?'programmi':'home');
  document.querySelectorAll('section[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+ document.querySelectorAll('[data-go]').forEach(a=>{if(a.dataset.go===v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  const t=h==='contatti'&&document.getElementById(h);if(t){requestAnimationFrame(()=>scrollTo(0,t.getBoundingClientRect().top+scrollY-60));}else window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
 
