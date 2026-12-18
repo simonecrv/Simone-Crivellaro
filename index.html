@@ -49,7 +49,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
     <nav aria-label="Sezioni">
       <a href="#progetti" data-go="progetti">Progetti</a>
       <a href="#programmi" data-go="programmi">Programmi</a>
-      <a href="#contatti" data-go="contatti">Contatti</a>
+      
     </nav>
   </div>
 </header>
@@ -190,17 +190,6 @@ pre{background:#0c1117;color:#d7dee6;padding:16px;border-radius:8px;font:13px/1.
   </div>
 </section>
 
-<section id="contatti" data-v="contatti">
-  <div class="wrap">
-    <h2>Contatti</h2>
-    <p class="lead">Disponibile per progettazione meccanica, render di prodotto e sviluppo di programmi e utility per SolidWorks, PDM e ufficio tecnico.</p>
-    <div class="cbox">
-      <a href="mailto:simonecrv@gmail.com">simonecrv@gmail.com</a>
-      <a href="https://www.linkedin.com/in/simone-crivellaro-159b59112">Profilo LinkedIn</a>
-    </div>
-  </div>
-</section>
-
 <style>
 .about>div{max-width:760px}.about{display:block;gap:clamp(28px,5vw,64px);align-items:start}
 .about p{margin:0 0 14px;font-size:17px}
@@ -211,7 +200,7 @@ pre{background:#0c1117;color:#d7dee6;padding:16px;border-radius:8px;font:13px/1.
 .skills li{background:var(--alt);padding:4px 12px;border-radius:999px;font-size:14px}
 @media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
 </style>
-<section id="chi-sono" data-v="contatti">
+<section id="chi-sono" data-v="home">
   <div class="wrap about">
     <div>
       <h2>Chi sono</h2>
@@ -223,6 +212,19 @@ pre{background:#0c1117;color:#d7dee6;padding:16px;border-radius:8px;font:13px/1.
 
   </div>
 </section>
+
+<section id="contatti" data-v="home">
+  <div class="wrap">
+    <h2>Contatti</h2>
+    <p class="lead">Disponibile per progettazione meccanica, render di prodotto e sviluppo di programmi e utility per SolidWorks, PDM e ufficio tecnico.</p>
+    <div class="cbox">
+      <a href="mailto:simonecrv@gmail.com">simonecrv@gmail.com</a>
+      <a href="https://www.linkedin.com/in/simone-crivellaro-159b59112">Profilo LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+
 
 <style>
 #contatti{background:var(--acc);color:#fff}
@@ -389,7 +391,7 @@ a:focus-visible,button:focus-visible,.card:focus-visible,.ah:focus-visible,.pi:f
  .eng{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;padding-top:10px}.eng div{padding:0}.eng p{display:none}.eng b{font-size:13.5px;margin:0}
  #progetti .wrap>p[style]{display:none}.filters{margin:14px 0 16px}
 }
-#inizio.on{min-height:calc(100vh - 61px);display:flex;align-items:center}#inizio.on>.wrap{width:100%}
+@media(min-width:761px){#inizio.on{padding-bottom:48px}#chi-sono.on{border-top:1px solid var(--line);padding-top:56px}}
 #progetti.on{border-top:0}
 @media(max-width:760px){#inizio.on{min-height:0}.hero .hl{-webkit-line-clamp:unset;display:block}.facts{display:flex}}
 .acc{max-width:none}
@@ -477,11 +479,11 @@ tr.addEventListener('scroll',upd,{passive:true});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
 
 
-const V=['home','progetti','programmi','contatti'];
-function show(){let h=location.hash.slice(1);let v=V.includes(h)?h:(h==='software'?'programmi':(h==='chi-sono'?'contatti':'home'));
+const V=['home','progetti','programmi'];
+function show(){let h=location.hash.slice(1);let v=V.includes(h)?h:(h==='software'?'programmi':'home');
  document.querySelectorAll('section[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
  document.querySelectorAll('[data-go]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.go===v)&&a.setAttribute('aria-current','page'));
- window.scrollTo(0,0);}
+ const t=(h==='contatti'||h==='chi-sono')&&document.getElementById(h);if(t){requestAnimationFrame(()=>scrollTo(0,t.getBoundingClientRect().top+scrollY-60));}else window.scrollTo(0,0);}
 addEventListener('hashchange',show);show();
 
 const PD={"tool-dash": {"h": "Cruscotto progetti", "yr": "Controllo dello stato", "ps": ["Una sola schermata per controllare ogni progetto:"], "ul": "<li>Cosa è in progettazione, cosa aspetta l'approvazione e cosa è stato rilasciato</li><li>Chi ci sta lavorando</li><li>Dati presi direttamente dal vault, sempre aggiornati in tempo reale</li><li>Progetti fermi in approvazione da troppi giorni segnalati subito</li><li>Revisioni e tavole della settimana a colpo d'occhio</li><li>Zero fogli Excel da tenere aggiornati a mano</li>", "tags": "<span>SolidWorks PDM</span><span>Dashboard</span>", "im": ["tool-dash"]}, "tool-codifica": {"h": "Codifica", "yr": "Pulsante dentro SolidWorks", "ps": ["Lavora direttamente sul 3D: si seleziona una parte o un sottoassieme nell'albero di SolidWorks e si preme Codifica."], "ul": "<li>In un'unica finestra si assegna il codice al componente e, se serve, a tutti i suoi figli</li><li>Il componente nuovo prende subito il posto del vecchio nell'assieme aperto</li><li>Codici presi dalla prossima numerazione libera nel PDM</li><li>Tavole copiate e rinominate insieme ai modelli</li><li>Riduce in modo sensibile i tempi di creazione delle varianti</li>", "tags": "<span>SolidWorks API</span><span>Add-in C#</span><span>SolidWorks PDM</span>", "im": ["tool-codifica"]}, "tool-aggiorna": {"h": "Aggiorna file", "yr": "Pulsante dentro SolidWorks", "ps": ["Un pulsante nella barra di SolidWorks che fa un lavoro che non si vede:"], "ul": "<li>Porta il file aperto (parte, assieme o tavola) alle impostazioni standard dell'ufficio</li><li>Compila le proprietà personalizzate, corregge unità di misura e impostazioni del file, aggiorna il cartiglio della tavola e salva tutto nella versione attuale</li><li>Un clic sul file aperto, nessuna finestra da compilare</li><li>Rimette in ordine i file vecchi o arrivati da fornitori e clienti</li><li>Dati sempre aggiornati, quindi distinte e ricerche affidabili</li>", "tags": "<span>SolidWorks API</span><span>Add-in C#</span><span>SolidWorks PDM</span>", "im": ["tool-aggiorna"]}, "tool-distinta": {"h": "Esporta distinta", "yr": "Pulsante dentro SolidWorks", "ps": ["Un clic e la distinta esce completa di tutto quello che serve a chi produce e a chi compra."], "ul": "<li>Report Excel con distinta annidata, miniature dei componenti e tutte le proprietà: descrizione, materiale, trattamento superficiale, peso, stato</li><li>Spessore e sviluppo della lamiera, numero di pieghe e fori filettati letti dal modello</li><li>Fogli separati per distinta piatta, lamiere e commerciali</li><li>Insieme escono anche i disegni: PDF delle tavole e DXF per il taglio laser</li><li>Nessun dato ricopiato a mano</li>", "tags": "<span>SolidWorks API</span><span>Add-in C#</span><span>Excel</span><span>DXF</span>", "im": ["tool-distinta", "tool-distinta-excel"]}, "tool-avvisi": {"h": "Avvisi automatici", "yr": "Revisioni e sostituzioni", "ps": ["Partono direttamente dall'ufficio tecnico: appena un progetto viene approvato o revisionato, il sistema avvisa ogni figura dell'azienda per ciò che le compete."], "ul": "<li>Nessuna comunicazione manuale da ricordare</li><li>Ogni reparto riceve solo quello che lo riguarda</li><li>Cosa è cambiato, rispetto a cosa, con la tavola allegata</li>", "tags": "<span>SolidWorks PDM</span><span>Servizio Windows</span><span>Email</span>", "im": ["tool-avvisi"]}, "tool-ordine": {"h": "Invio disegni con l'ordine", "yr": "Ordini a fornitore", "ps": ["Dall'ordine del gestionale al pacchetto per il fornitore, in automatico: per ogni codice il sistema trova nel vault i costruttivi (PDF e DXF) all'ultima revisione approvata e prepara un riepilogo Excel e l'email."], "ul": "<li>Il fornitore riceve sempre la revisione giusta</li><li>Pacchetto ZIP ordinato con riepilogo di codici e revisioni</li><li>Elimina la ricerca e l'allegato manuale dei disegni</li>", "tags": "<span>SolidWorks PDM</span><span>Gestionale</span><span>C#</span><span>Email</span>", "im": ["tool-ordine"]}, "tool-cerca": {"h": "CercaFile", "yr": "Ricerca file tecnici", "ps": ["Ricerca dei file tecnici su PC, server e vault PDM in un'unica interfaccia, anche per proprietà: materiale, stato, progettista, descrizione. Più rapida e mirata della ricerca di Windows, con anteprima e accesso diretto alla cartella."], "ul": "<li>Cerca in PC, server e vault in una volta sola</li><li>Filtri sulle proprietà dei file, non solo sul nome</li><li>Apre, copia o porta alla cartella direttamente dai risultati</li><li>Estendibile a qualsiasi tipo di file, non solo ai disegni</li>", "tags": "<span>Node.js</span><span>Servizio Windows</span><span>Formati CAD</span><span>Interfaccia web</span>", "im": ["tool-cerca"]}, "tool-config": {"h": "Configuratore online", "yr": "Sito web del cliente", "ps": ["Il cliente, direttamente dal sito dell'azienda, sceglie misure, finiture e accessori e vede il suo prodotto in 3D cambiare a ogni scelta. Il prodotto configurato non è solo un'immagine: nasce dal modello di progetto e ha già la sua distinta con tutti i pezzi, le tavole, i PDF, i DXF per il taglio e il modello 3D."], "ul": "<li>Dalla richiesta del cliente alla produzione senza riprogettare nulla</li><li>Ogni configurazione ha codici, distinta e disegni pronti</li><li>Solo combinazioni valide: le regole del progetto guidano le scelte</li>", "tags": "<span>three.js</span><span>SolidWorks API</span><span>Configurazioni</span><span>Web</span>", "im": ["tool-config"]}, "app-ricambi": {"h": "Catalogo ricambi 3D", "yr": "Applicazione Windows e web", "ps": ["Dagli assiemi approvati nel PDM nascono da sole le pagine web dei ricambi, con esploso 3D interattivo, codici, prezzi dal gestionale e kit con le regole di compatibilità per revisione. Funziona perché i modelli sono completi: ogni componente è una parte vera con il suo codice."], "ul": "<li>Nessun catalogo da disegnare a mano: si genera dal progetto</li><li>Il cliente clicca il pezzo nel 3D e lo trova in elenco</li><li>Mostra solo i kit compatibili con la sua revisione</li>", "tags": "<span>C# .NET</span><span>SolidWorks PDM</span><span>GLB</span><span>three.js</span>", "im": ["app-ricambi-catalogo", "app-ricambi-gestione", "app-ricambi-kit"]}, "macro": {"h": "Tavola automatica", "yr": "Macro VBA per SolidWorks", "ps": ["<b>Tavole automatiche per configurazione (2021).</b> Si sceglie il formato del foglio e SolidWorks crea da solo la prima tavola. La macro si mette in pausa per aggiungere note, blocchi o sistemare le quote; confermato, genera una tavola per ogni configurazione padre della parte usando la prima come modello."], "ul": "<li>Messa in tavola di tutte le configurazioni in un solo passaggio</li>", "tags": "<span>SolidWorks API</span><span>VBA</span>", "im": [], "vid": [["macro-tavole-1", "Video: messa in tavola per configurazione"], ["macro-tavole-2", "Video: messa in tavola di tutte le configurazioni"]]}};
