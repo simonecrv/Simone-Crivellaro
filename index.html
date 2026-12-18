@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Simone Crivellaro — Progettazione meccanica e automazione CAD</title>
-<meta name="claude:search" content="Portfolio personale di un progettista meccanico: render e progetti SolidWorks di scaffalature cantilever, soppalchi, totem e macchine, più macro VBA e strumenti software per SolidWorks e PDM. Pagina unica con galleria filtrabile, schede progetto ingrandibili, sezione chi sono e contatti. Simile a un sito vetrina o CV online da designer industriale.">
+<meta name="claude:search" content="Portfolio personale di un progettista meccanico: render e progetti SolidWorks di scaffalature cantilever, soppalchi, totem e macchine, più macro VBA e strumenti software per SolidWorks e PDM. Pagina unica con galleria, schede progetto ingrandibili, sezione chi sono e contatti. Simile a un sito vetrina o CV online da designer industriale.">
 <meta name="description" content="Portfolio di Simone Crivellaro: progettazione meccanica in SolidWorks, render, configuratori e automazione CAD con macro e add-in.">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
@@ -116,15 +116,14 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 <section id="progetti" data-v="progetti">
   <div class="wrap">
     <h2>Progetti</h2>
-    <p class="lead">Sistemi di stoccaggio, macchine e prodotti sviluppati in SolidWorks. Ogni immagine corrisponde a un progetto costruttivo completo.</p>
+    <p class="lead">Prodotti, macchine e strutture sviluppati in SolidWorks. Ogni immagine corrisponde a un progetto costruttivo completo.</p>
     <div class="eng">
       <div><b>Ogni particolare modellato</b><p>Ogni componente è una parte a sé, con quote, materiale e lavorazioni. Nessun modello in parte unica realizzato solo per l'estetica.</p></div>
       <div><b>Tavole tecniche annesse</b><p>Ogni parte e ogni assieme ha la sua messa in tavola per la produzione, con distinta base e revisioni.</p></div>
       <div><b>Pronti da costruire</b><p>I modelli dei render sono gli stessi usati per la produzione.</p></div>
     </div>
     <p style="margin:22px 0 0;color:var(--soft)">Clicca un progetto per vedere tutte le immagini.</p>
-    <div class="filters" role="group" aria-label="Filtra i progetti" id="filters"></div>
-    <div class="grid" id="grid"></div>
+        <div class="grid" id="grid"></div>
   </div>
 </section>
 
@@ -246,7 +245,7 @@ pre{background:#0c1117;color:#d7dee6;padding:16px;border-radius:8px;font:13px/1.
     <div>
       <h2>Chi sono</h2>
       <p class="lead" style="margin-bottom:22px">Progettista meccanico, con esperienza nello sviluppo di strumenti per SolidWorks e PDM.</p>
-      <p>Lavoro ogni giorno in SolidWorks, dalla modellazione di parti e assiemi alla lamiera, fino alla messa in tavola e ai render fotorealistici. Mi sono occupato soprattutto di sistemi di stoccaggio industriale, come cantilever, soppalchi e portagomme, spesso pensati come prodotti configurabili.</p>
+      <p>Lavoro ogni giorno in SolidWorks, dalla modellazione di parti e assiemi alla lamiera, fino alla messa in tavola e ai render fotorealistici. Ho lavorato spesso su prodotti configurabili, come cantilever, soppalchi e portagomme.</p>
       <p>Negli ultimi anni ho unito la progettazione alla programmazione: macro e add-in per SolidWorks, strumenti collegati al vault PDM e servizi per l'ufficio tecnico.</p>
     </div>
     <div class="skills">
@@ -456,14 +455,14 @@ const C=[['tutti','Tutti'],['stoccaggio','Stoccaggio industriale'],['prodotti','
 const L={stoccaggio:'Stoccaggio',prodotti:'Prodotto',modellazione:'Studio'};
 const grid=document.getElementById('grid'),fil=document.getElementById('filters');
 let cur='tutti';
-fil.innerHTML=C.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+if(fil)fil.innerHTML=C.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
 function draw(){
   const list=P.filter(p=>p.c!=='app'&&(cur==='tutti'||p.c===cur));
   grid.innerHTML=list.map((p,i)=>`<button type="button" class="card${p.f&&cur==='tutti'?' feat':''}" data-id="${p.id}">
     <div class="ph"><img src="img/th/${p.im[0]}.jpg" width="900" height="675" alt="${p.t}" loading="${i<3?'eager':'lazy'}"></div>
     <div class="tx"><h3>${p.t}</h3><p>${p.d}</p><div class="meta"><span class="c">${L[p.c]}</span><span>${p.y}</span>${p.im.length>1?`<span>${p.im.length} immagini</span>`:''}</div></div></button>`).join('');
 }
-fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;fil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+if(fil)fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;fil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
 draw();
 
 const lb=document.getElementById('lb'),tr=document.getElementById('track'),cnt=document.getElementById('cnt');
