@@ -45,7 +45,7 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 </style>
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="#progetti">Simone Crivellaro<span>.</span></a>
+    <a class="brand" href="#home">Simone Crivellaro<span>.</span></a>
     <nav aria-label="Sezioni">
       <a href="#progetti" data-go="progetti">Progetti</a>
       <a href="#programmi" data-go="programmi">Programmi</a>
@@ -69,13 +69,13 @@ pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:
 .btn.p{background:var(--acc);color:#fff}.btn.p:hover{background:#d4471d}
 .btn.g{background:#ffffff18;color:#fff;border:1px solid #ffffff55}.btn.g:hover{background:#ffffff2a}
 </style>
-<section class="hero" id="inizio" data-v="progetti">
+<section class="hero" id="inizio" data-v="home">
   <div class="wrap hg">
     <div class="ht">
       <p class="kick">Progettista meccanico · SolidWorks e PDM</p>
       <h1>Progettazione meccanica e automazione dell'ufficio tecnico</h1>
       <p class="hl">Sono Simone Crivellaro. Progetto in SolidWorks macchine e prodotti completi in ogni particolare, con le relative tavole tecniche. Sviluppo inoltre add-in, macro e servizi che collegano SolidWorks, vault PDM, gestionale e posta elettronica.</p>
-      <div class="cta"><a class="btn p" href="#programmi">Programmi e utility</a><a class="btn g" href="#contatti">Contatti</a></div>
+      <div class="cta"><a class="btn p" href="#progetti">Progetti</a><a class="btn g" href="#programmi">Programmi e utility</a><a class="btn g" href="#contatti">Contatti</a></div>
       <dl class="facts">
         <div><dt>12</dt><dd>progetti di prodotto</dd></div>
         <div><dt>9</dt><dd>strumenti software</dd></div>
@@ -423,6 +423,9 @@ a:focus-visible,button:focus-visible,.card:focus-visible,.ah:focus-visible,.pi:f
  .eng{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;padding-top:10px}.eng div{padding:0}.eng p{display:none}.eng b{font-size:13.5px;margin:0}
  #progetti .wrap>p[style]{display:none}.filters{margin:14px 0 16px}
 }
+#inizio.on{min-height:calc(100vh - 61px);display:flex;align-items:center}#inizio.on>.wrap{width:100%}
+#progetti.on{border-top:0}
+@media(max-width:760px){#inizio.on{min-height:0}.hero .hl{-webkit-line-clamp:unset;display:block}.facts{display:flex}}
 </style>
 <script>
 {
@@ -488,8 +491,8 @@ tr.addEventListener('scroll',upd,{passive:true});
 document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
 
 
-const V=['progetti','programmi','contatti'];
-function show(){let h=location.hash.slice(1);let v=V.includes(h)?h:(h==='software'?'programmi':(h==='chi-sono'?'contatti':'progetti'));
+const V=['home','progetti','programmi','contatti'];
+function show(){let h=location.hash.slice(1);let v=V.includes(h)?h:(h==='software'?'programmi':(h==='chi-sono'?'contatti':'home'));
  document.querySelectorAll('section[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
  document.querySelectorAll('[data-go]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.go===v)&&a.setAttribute('aria-current','page'));
  window.scrollTo(0,0);}
