@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simone Crivellaro — Progettazione meccanica e automazione CAD</title>
+<meta name="claude:search" content="Portfolio personale di un progettista meccanico: render e progetti SolidWorks di scaffalature cantilever, soppalchi, totem e macchine, più macro VBA e strumenti software per SolidWorks e PDM. Pagina unica con galleria filtrabile, schede progetto ingrandibili, sezione chi sono e contatti. Simile a un sito vetrina o CV online da designer industriale.">
+<meta name="description" content="Portfolio di Simone Crivellaro: progettazione meccanica in SolidWorks, render, configuratori e automazione CAD con macro e add-in.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Simone Crivellaro — Progettazione meccanica e automazione CAD">
+<meta property="og:description" content="Progetti costruttivi completi in SolidWorks e strumenti per SolidWorks, vault PDM e gestionale.">
+<meta property="og:image" content="og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111418);--alt:light-dark(#eef0f2,#1a1e24);--ink:light-dark(#14181f,#e9ecef);--soft:light-dark(#4a525e,#a9b1bc);--line:light-dark(#d9dde2,#2c323b);--acc:#e8562a;--acc-ink:light-dark(#c4421b,#ff8a5c);--steel:#1d2733}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4.4vw,46px);font-weight:800}
+a{color:var(--acc-ink)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(56px,8vw,96px) 0}
+.lead{color:var(--soft);max-width:62ch;margin:14px 0 0;font-size:17px}
+pre,.scroll{overflow-x:auto}code{overflow-wrap:anywhere}html{scroll-padding-top:72px;scroll-behavior:smooth}
+.todo{border:1.5px dashed var(--acc);border-radius:6px;padding:2px 8px;color:var(--acc-ink);font-size:14px;font-weight:600}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+</head>
+<body>
+
+<style>
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--steel) 94%,transparent);backdrop-filter:blur(8px);color:#fff}
+.top .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+.brand{font:800 18px Inter,sans-serif;color:#fff;text-decoration:none;margin-right:auto}
+.brand span{color:var(--acc)}
+.top nav{display:flex;gap:4px;overflow-x:auto}
+.top nav a{color:#dfe5ec;text-decoration:none;font-size:15px;font-weight:500;padding:10px 12px;border-radius:6px;white-space:nowrap}
+.top nav a:hover,.top nav a:focus-visible{background:#ffffff1a;color:#fff}
+</style>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#progetti">Simone Crivellaro<span>.</span></a>
+    <nav aria-label="Sezioni">
+      <a href="#progetti" data-go="progetti">Progetti</a>
+      <a href="#programmi" data-go="programmi">Programmi</a>
+      <a href="#contatti" data-go="contatti">Contatti</a>
+    </nav>
+  </div>
+</header>
+
+<style>
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;background:var(--steel);overflow:hidden;padding:0}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:55% 45%}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0d131a00 25%,#0d131ab3 62%,#0d131af2),linear-gradient(90deg,#0d131a99,#0d131a00 60%)}
+.hero .wrap{position:relative;z-index:1;padding-bottom:clamp(36px,6vw,72px);width:100%}
+.hero h1{font-size:clamp(36px,5.2vw,58px);font-weight:800;max-width:13ch}
+.hero p{font-size:clamp(17px,2vw,20px);max-width:40ch;color:#e3e8ee;margin:16px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:12px 36px;margin-top:28px;padding-top:22px;border-top:1px solid #ffffff33}
+.facts b{display:block;font:800 30px Inter,sans-serif;color:#fff}
+.facts span{font-size:14px;color:#c6ced8}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:0 20px;border-radius:8px;font-weight:600;text-decoration:none;border:0;cursor:pointer;font-size:16px}
+.btn.p{background:var(--acc);color:#fff}.btn.p:hover{background:#d4471d}
+.btn.g{background:#ffffff18;color:#fff;border:1px solid #ffffff55}.btn.g:hover{background:#ffffff2a}
+</style>
+<section class="hero" id="inizio" data-v="progetti">
+  <div class="wrap hg">
+    <div class="ht">
+      <p class="kick">Progettista meccanico · SolidWorks e PDM</p>
+      <h1>Progettazione meccanica e automazione dell'ufficio tecnico</h1>
+      <p class="hl">Sono Simone Crivellaro. Progetto in SolidWorks sistemi di stoccaggio, macchine e prodotti, completi di ogni particolare e di tavole tecniche. Sviluppo inoltre add-in, macro e servizi che collegano SolidWorks, vault PDM e gestionale.</p>
+      <div class="cta"><a class="btn p" href="#programmi">Programmi e utility</a><a class="btn g" href="#contatti">Contatti</a></div>
+      <dl class="facts">
+        <div><dt>12</dt><dd>progetti di prodotto</dd></div>
+        <div><dt>9</dt><dd>strumenti software</dd></div>
+      </dl>
+    </div>
+    <figure class="hi"><img src="img/stufa-bronzo.jpg" alt="Render di una stufa a pellet a colonna color bronzo in un soggiorno"><figcaption>Stufa a pellet, render di prodotto · 2026</figcaption></figure>
+  </div>
+</section>
+
+<style>
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:28px 0 26px}
+.filters button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.filters button:focus-visible,.card:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:22px}
+.card{display:flex;flex-direction:column;text-align:left;background:var(--alt);border:0;border-radius:10px;overflow:hidden;padding:0;color:inherit;font:inherit;cursor:pointer}
+.card .ph{aspect-ratio:4/3;overflow:hidden;background:#cfd5db}
+.card img{width:100%;height:100%;object-fit:cover;transition:transform .35s}
+.card:hover img{transform:scale(1.04)}
+.card .tx{padding:16px 18px 20px}
+.card h3{font-size:20px;font-weight:700}
+.card p{margin:6px 0 0;color:var(--soft);font-size:15px}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:10px;font-size:13px;color:var(--soft)}
+.meta .c{color:var(--acc-ink);font-weight:600}
+.eng{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:30px 0 8px;border-top:2px solid var(--ink)}
+.eng div{padding:16px 20px 4px 0}
+.eng b{display:block;font:700 18px Inter,sans-serif;margin-bottom:4px}
+.eng b::before{content:"";display:inline-block;width:10px;height:10px;background:var(--acc);margin-right:10px;vertical-align:1px}
+.eng p{margin:0;color:var(--soft);font-size:15px}
+@media(max-width:760px){.eng{grid-template-columns:minmax(0,1fr)}}
+.feat{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+.feat .ph{aspect-ratio:auto;min-height:320px}
+.feat .tx{padding:clamp(20px,3vw,36px);align-self:center}
+.feat h3{font-size:clamp(24px,3vw,32px)}
+.feat p{font-size:16px}
+@media(max-width:760px){.feat{display:flex}.feat .ph{min-height:0;aspect-ratio:4/3}}
+</style>
+<section id="progetti" data-v="progetti">
+  <div class="wrap">
+    <h2>Progetti</h2>
+    <p class="lead">Sistemi di stoccaggio, macchine e prodotti sviluppati in SolidWorks. Ogni immagine corrisponde a un progetto costruttivo completo.</p>
+    <div class="eng">
+      <div><b>Ogni particolare modellato</b><p>Ogni componente è una parte a sé, con quote, materiale e lavorazioni. Nessun modello in parte unica realizzato solo per l'estetica.</p></div>
+      <div><b>Tavole tecniche annesse</b><p>Ogni parte e ogni assieme ha la sua messa in tavola per la produzione, con distinta base e revisioni.</p></div>
+      <div><b>Pronti da costruire</b><p>I modelli dei render sono gli stessi usati per la produzione.</p></div>
+    </div>
+    <p style="margin:22px 0 0;color:var(--soft)">Clicca un progetto per vedere tutte le immagini.</p>
+    <div class="filters" role="group" aria-label="Filtra i progetti" id="filters"></div>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<style>
+#software{background:var(--steel);color:#e9edf1}
+#software h2{color:#fff}
+#software .lead{color:#b9c3ce}
+.sw{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:22px;margin-top:20px}
+.sw article{background:#ffffff0d;border:1px solid #ffffff1f;border-radius:10px;padding:clamp(20px,3vw,30px);display:flex;flex-direction:column;gap:10px}
+.sw h3{font-size:22px;color:#fff}
+.sw p{margin:0;color:#c9d2dc}
+.sw .yr{font-size:13px;color:var(--acc);font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:auto;padding-top:8px}
+.tags span{font-size:13px;padding:3px 10px;border-radius:999px;background:#ffffff14;color:#dfe5ec}
+.sw a{color:#ffa27f}
+.sw .todo{color:#ffa27f}
+.flow{list-style:none;padding:0;margin:30px 0 0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:f}
+.flow li{counter-increment:f;background:#ffffff12;border:1px solid #ffffff2a;border-radius:8px;padding:9px 14px;font-weight:600;color:#fff;font-size:15px}
+.flow li::before{content:counter(f);display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--acc);color:#fff;font-size:12px;margin-right:9px}
+.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;margin:30px 0 10px}
+.why b{display:block;color:#fff;font:700 18px Inter,sans-serif;margin-bottom:4px}.why p{margin:0;color:#b9c3ce}
+@media(max-width:760px){.why{grid-template-columns:minmax(0,1fr)}}
+.tools{display:grid;gap:clamp(36px,5vw,64px);margin-top:44px}
+.tool{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:clamp(22px,4vw,48px);align-items:center}
+.tool.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.35fr)}.tool.rev .shot{order:2}
+.tool h3{font-size:clamp(24px,2.6vw,30px);color:#fff;margin:2px 0 4px}
+.tool p{margin:0;color:#c9d2dc}
+.tool ul{margin:4px 0 0;padding-left:20px;color:#e6ebf0}.tool li{margin:3px 0}.tool li::marker{color:var(--acc)}
+@media(max-width:860px){.tool,.tool.rev{grid-template-columns:minmax(0,1fr)}.tool.rev .shot{order:0}}
+.sub{color:#fff;font-size:24px;margin:64px 0 0}
+.note{color:#9fb0c2;font-size:14px;margin:28px 0 0}
+.sw .wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:26px;align-items:center}
+.wt{display:flex;flex-direction:column;gap:10px}
+.shot{position:relative;padding:0;border:0;border-radius:8px;overflow:hidden;cursor:pointer;background:#fff;display:block}
+.shot img{display:block;width:100%;transition:transform .35s}.shot:hover img{transform:scale(1.03)}
+.shot span{position:absolute;right:10px;bottom:10px;background:#0d131acc;color:#fff;font-size:13px;padding:4px 10px;border-radius:99px}
+.shot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media(max-width:860px){.sw .wide{grid-template-columns:minmax(0,1fr)}}
+details.code{margin-top:6px;border-top:1px solid #ffffff1f;padding-top:10px}
+details.code summary{cursor:pointer;font-weight:600;color:#fff;min-height:44px;display:flex;align-items:center}
+.codebar{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:6px 0}
+.codebar button{min-height:40px;padding:0 14px;border-radius:6px;border:1px solid #ffffff44;background:transparent;color:#fff;font:500 14px Inter,sans-serif;cursor:pointer}
+.codebar a{font-size:14px}
+pre{background:#0c1117;color:#d7dee6;padding:16px;border-radius:8px;font:13px/1.5 ui-monospace,Consolas,monospace;max-height:420px;margin:0}
+</style>
+<section id="software" data-v="programmi">
+  <div class="wrap">
+    <h2>Programmi e utility per l'ufficio tecnico</h2>
+    <p class="lead">Strumenti sviluppati intorno a SolidWorks, vault PDM e gestionale, nell'ordine in cui accompagnano un progetto. Scegli un punto per vedere schermata e dettagli.</p>
+    <div class="acc">
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-dash" aria-expanded="false" aria-controls="ap-tool-dash"><span class="n">1</span><span class="pt"><b>Stato dei progetti</b><small>Controllo dello stato</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-dash" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-codifica" aria-expanded="false" aria-controls="ap-tool-codifica"><span class="n">2</span><span class="pt"><b>Codifica</b><small>Pulsante dentro SolidWorks</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-codifica" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-aggiorna" aria-expanded="false" aria-controls="ap-tool-aggiorna"><span class="n">3</span><span class="pt"><b>Aggiorna file</b><small>Pulsante dentro SolidWorks</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-aggiorna" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-distinta" aria-expanded="false" aria-controls="ap-tool-distinta"><span class="n">4</span><span class="pt"><b>Esporta distinta</b><small>Pulsante dentro SolidWorks</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-distinta" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-avvisi" aria-expanded="false" aria-controls="ap-tool-avvisi"><span class="n">5</span><span class="pt"><b>Avvisi automatici</b><small>Revisioni e sostituzioni</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-avvisi" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-ordine" aria-expanded="false" aria-controls="ap-tool-ordine"><span class="n">6</span><span class="pt"><b>Invio disegni con l'ordine</b><small>Ordini a fornitore</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-ordine" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-cerca" aria-expanded="false" aria-controls="ap-tool-cerca"><span class="n">7</span><span class="pt"><b>CercaFile</b><small>Ricerca file tecnici</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-cerca" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="tool-config" aria-expanded="false" aria-controls="ap-tool-config"><span class="n">8</span><span class="pt"><b>Configuratore online</b><small>Sito web del cliente</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-tool-config" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="app-ricambi" aria-expanded="false" aria-controls="ap-app-ricambi"><span class="n">9</span><span class="pt"><b>Catalogo ricambi 3D</b><small>Applicazione Windows e web</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-app-ricambi" hidden></div>
+      </div>
+      <div class="ai">
+        <button type="button" class="ah" data-k="macro" aria-expanded="false" aria-controls="ap-macro"><span class="n">10</span><span class="pt"><b>Macro VBA</b><small>Macro VBA per SolidWorks</small></span><span class="chev" aria-hidden="true"></span></button>
+        <div class="ap" id="ap-macro" hidden></div>
+      </div>
+    </div>
+    <p class="note">Le schermate sono dimostrative: prodotti, codici, nomi, aziende e prezzi sono inventati.</p>
+  </div>
+</section>
+
+<section id="contatti" data-v="contatti">
+  <div class="wrap">
+    <h2>Contatti</h2>
+    <p class="lead">Disponibile per progettazione meccanica, render di prodotto e sviluppo di strumenti per SolidWorks e PDM.</p>
+    <div class="cbox">
+      <a href="mailto:simonecrv@gmail.com">simonecrv@gmail.com</a>
+      <a href="https://www.linkedin.com/in/simone-crivellaro-159b59112">Profilo LinkedIn</a>
+    </div>
+  </div>
+</section>
+
+<style>
+.about{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:start}
+.about p{margin:0 0 14px;font-size:17px}
+.skills{display:grid;gap:18px}
+.skills div{border-top:2px solid var(--ink);padding-top:12px}
+.skills h3{font-size:18px;margin-bottom:6px}
+.skills ul{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;gap:6px}
+.skills li{background:var(--alt);padding:4px 12px;border-radius:999px;font-size:14px}
+@media(max-width:820px){.about{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section id="chi-sono" data-v="contatti">
+  <div class="wrap about">
+    <div>
+      <h2>Chi sono</h2>
+      <p class="lead" style="margin-bottom:22px">Progettista meccanico, con esperienza nello sviluppo di strumenti per SolidWorks e PDM.</p>
+      <p>Lavoro ogni giorno in SolidWorks, dalla modellazione di parti e assiemi alla lamiera, fino alla messa in tavola e ai render fotorealistici. Mi sono occupato soprattutto di sistemi di stoccaggio industriale, come cantilever, soppalchi e portagomme, spesso pensati come prodotti configurabili.</p>
+      <p>Negli ultimi anni ho unito la progettazione alla programmazione: macro e add-in per SolidWorks, strumenti collegati al vault PDM e servizi per l'ufficio tecnico.</p>
+    </div>
+    <div class="skills">
+      <div><h3>Progettazione</h3><ul><li>SolidWorks parti e assiemi</li><li>Lamiera</li><li>Configurazioni</li><li>Messa in tavola</li><li>Configuratori in Excel</li></ul></div>
+      <div><h3>Visualizzazione</h3><ul><li>SolidWorks Visualize</li><li>Render di prodotto</li><li>Animazioni</li></ul></div>
+      <div><h3>Gestione dati</h3><ul><li>SolidWorks PDM</li><li>Vault e flussi di lavoro</li><li>Integrazione con il gestionale</li><li>Automazione di revisioni e ordini</li></ul></div>
+      <div><h3>Sviluppo</h3><ul><li>VBA e API SolidWorks</li><li>C# .NET</li><li>Add-in</li><li>Node.js</li><li>Servizi Windows</li><li>three.js</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<style>
+#contatti{background:var(--acc);color:#fff}
+#contatti h2{color:#fff}
+#contatti .lead{color:#fff3ee}
+.cbox{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.cbox a,.cbox span{display:inline-flex;align-items:center;min-height:50px;padding:0 22px;border-radius:8px;background:#fff;color:#1d2733;font-weight:600;text-decoration:none}
+.cbox .blank{background:#ffffff26;color:#fff;border:1.5px dashed #fff}
+footer{background:var(--steel);color:#aeb8c3;font-size:14px;padding:26px 0}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px}
+footer a{color:#dfe5ec}
+</style>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Simone Crivellaro</span>
+    <span>Disegni in SolidWorks, render in SolidWorks Visualize</span>
+  </div>
+</footer>
+
+<style>
+.lb{position:fixed;inset:0;z-index:50;background:#0b0f14f2;color:#fff;display:none;flex-direction:column}
+.lb.on{display:flex}
+.lbh{display:flex;align-items:center;gap:14px;padding:12px clamp(12px,3vw,28px)}
+.lbh h3{font-size:clamp(18px,2.4vw,24px);margin-right:auto}
+.lbh button,.lbn button{min-width:44px;min-height:44px;border-radius:8px;border:1px solid #ffffff44;background:#ffffff12;color:#fff;font-size:20px;cursor:pointer}
+.track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;min-height:0}
+.track figure{flex:0 0 100%;scroll-snap-align:center;margin:0;display:flex;align-items:center;justify-content:center;padding:0 clamp(8px,3vw,28px)}
+.track img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px}
+.lbf{padding:12px clamp(12px,3vw,28px) 20px;display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center}
+.lbf p{margin:0;color:#c9d2dc;max-width:70ch}
+.lbf a{color:#ffa27f;font-weight:600}
+.lbn{display:flex;gap:8px;margin-left:auto;align-items:center}
+.lbn span{font-size:14px;color:#aeb8c3;min-width:48px;text-align:center}
+</style>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-labelledby="lbt">
+  <div class="lbh"><h3 id="lbt"></h3><button type="button" id="lbx" aria-label="Chiudi">✕</button></div>
+  <div class="track" id="track"></div>
+  <div class="lbf"><p id="lbd"></p><div class="lbn"><button type="button" id="prev" aria-label="Immagine precedente">‹</button><span id="cnt"></span><button type="button" id="next" aria-label="Immagine successiva">›</button></div></div>
+</div>
+
+<style id="pro">
+:root{--bg:light-dark(#ffffff,#0f1216);--alt:light-dark(#f4f5f7,#171b21);--ink:light-dark(#111827,#e8ebef);--soft:light-dark(#4b5563,#a3acb8);--line:light-dark(#e3e6ea,#2a3038);--acc:#b4441c;--acc-ink:light-dark(#9a3a17,#f08a5d);--steel:#111827}
+body{font:16px/1.65 Inter,system-ui,sans-serif;letter-spacing:-.005em}
+h1,h2,h3{font-family:Inter,system-ui,sans-serif;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.4vw,38px);font-weight:700}
+section{padding:clamp(56px,7vw,88px) 0;border-top:1px solid var(--line)}
+.lead{font-size:17px}
+.top{background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);border-bottom:1px solid var(--line)}
+.brand{font:700 17px Inter,sans-serif;color:var(--ink)}.brand span{color:var(--acc)}
+.top nav a{color:var(--soft);font-size:14.5px}.top nav a:hover,.top nav a:focus-visible{background:var(--alt);color:var(--ink)}
+.hero{min-height:0;display:block;color:var(--ink);background:var(--bg);padding:clamp(40px,6vw,80px) 0;border-top:0}
+.hero::after{display:none}
+.hg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:clamp(28px,5vw,64px);align-items:center}
+.hero .kick{font:600 14px/1.3 Inter,sans-serif;color:var(--acc-ink);margin:0 0 16px}[hidden]{display:none!important}
+.hero h1{font-size:clamp(32px,4vw,48px);font-weight:700;max-width:18ch;line-height:1.1}
+.hero .hl{font-size:17px;max-width:52ch;color:var(--soft);margin:18px 0 0}
+.hi{margin:0}.hero .hi img{position:static;inset:auto;height:auto;display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:6px}
+.hi figcaption{font-size:13px;color:var(--soft);margin-top:10px}
+.facts{display:flex;flex-wrap:wrap;gap:12px 40px;margin:34px 0 0;padding-top:22px;border-top:1px solid var(--line)}
+.facts div{margin:0}.facts dt{font:700 26px Inter,sans-serif;color:var(--ink)}.facts dd{margin:2px 0 0;font-size:14px;color:var(--soft)}
+.cta{margin-top:26px}
+.btn{border-radius:6px;font-size:15px;min-height:44px}
+.btn.p{background:var(--ink);color:var(--bg)}.btn.p:hover{background:#000}
+.btn.g{background:transparent;color:var(--ink);border:1px solid var(--line)}.btn.g:hover{background:var(--alt)}
+@media(max-width:860px){.hg{grid-template-columns:minmax(0,1fr)}.hi{order:-1}}
+.filters button{border-radius:6px;border:1px solid var(--line);font-size:14px;min-height:40px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.card:hover{border-color:#c5cad1}.card:hover img{transform:none}
+.card h3{font-size:18px;font-weight:600}
+.card p{font-size:14.5px}
+.meta .c{color:var(--soft);font-weight:600;text-transform:none}
+.feat .tx{padding:clamp(20px,3vw,40px)}
+.feat h3{font-size:clamp(22px,2.4vw,28px)}
+.eng{border-top:1px solid var(--line)}
+.eng b{font:600 16px Inter,sans-serif}.eng b::before{width:6px;height:6px;border-radius:50%}
+#software{background:var(--alt);color:var(--ink)}
+#software h2,.tool h3,.sw h3,.why b,.sub{color:var(--ink)}
+#software .lead,.tool p,.sw p,.why p,.note{color:var(--soft)}
+.flow li{background:var(--bg);border:1px solid var(--line);color:var(--ink);font-weight:500;font-size:14px;border-radius:6px}
+.flow li::before{background:var(--ink);color:var(--bg)}
+.why b{font:600 16px Inter,sans-serif}
+.tool ul{color:var(--ink)}.tool li::marker{color:var(--soft)}
+.tool h3{font-size:clamp(22px,2.2vw,26px);font-weight:600}
+.shot{border:1px solid var(--line);border-radius:6px;box-shadow:0 10px 30px #0f172a14}
+.shot:hover img{transform:none}.shot span{background:#111827cc;font-size:12px}
+.sw .yr,.tool .yr{color:var(--soft);font:500 13px Inter,sans-serif}
+.tags span{background:var(--bg);border:1px solid var(--line);color:var(--soft);border-radius:4px;font-size:12.5px}
+.sw article{background:var(--bg);border:1px solid var(--line);border-radius:6px}
+.sw a{color:var(--acc-ink)}
+details.code summary{color:var(--ink)}
+.codebar button{border:1px solid var(--line);color:var(--ink)}
+.skills div{border-top:1px solid var(--line)}.skills h3{font-size:15px;font-weight:600}
+.skills li{background:var(--alt);border-radius:4px;font-size:13.5px}
+#contatti{background:var(--steel);color:#fff;border-top:0;padding:clamp(44px,6vw,72px) 0}
+#contatti h2{color:#fff}#contatti .lead{color:#c3cad3}
+.cbox a{border-radius:6px}
+footer{background:var(--steel);border-top:1px solid #ffffff1a}
+.minis{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:18px;margin-top:20px}
+.mini{display:flex;flex-direction:column;text-align:left;padding:0;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer;overflow:hidden}
+.mini:hover{border-color:#c5cad1}.mini:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.mini .mt{display:block;aspect-ratio:16/9;overflow:hidden;border-bottom:1px solid var(--line);background:var(--alt)}
+.mini .mt img{width:100%;height:100%;object-fit:cover;object-position:left top;display:block}
+.mini .mb{display:flex;flex-direction:column;gap:4px;padding:14px 16px 16px}
+.mini b{font-size:17px;font-weight:600}.mini .md{color:var(--soft);font-size:14.5px}
+.mini .more{margin-top:6px;font-size:13.5px;font-weight:600;color:var(--acc-ink)}
+.shot img{height:auto}
+.tags span{font-size:13.5px}
+.sub{margin-top:56px!important}
+@media(max-width:700px){.top .wrap{flex-wrap:nowrap;gap:10px;min-height:54px}.brand{font-size:15px;white-space:nowrap}.top nav{gap:0}.top nav a{padding:10px 7px;font-size:13.5px}}
+.top{background:var(--bg)!important;backdrop-filter:none}
+
+section[data-v]{display:none}section[data-v].on{display:block}
+.top nav a[aria-current=page]{color:var(--ink);background:var(--alt);font-weight:600}
+#software.on,#chi-sono.on{border-top:0}
+@media(max-width:460px){.top nav a{padding:10px 8px}}
+#software{padding:clamp(28px,4vw,48px) 0}
+#software .lead{margin-bottom:22px}
+.pv{display:grid;grid-template-columns:300px minmax(0,1fr);gap:28px;align-items:start}
+.plist{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.pi{width:100%;display:flex;align-items:center;gap:12px;text-align:left;padding:9px 12px;min-height:48px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);font:inherit;cursor:pointer}
+.pi .n{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--alt);font-size:13px;font-weight:600;border:1px solid var(--line)}
+.pi b{display:block;font-size:15px;font-weight:600}.pi small{display:block;font-size:12.5px;color:var(--soft)}
+.pi:hover{border-color:#c5cad1}.pi:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.pi[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}.pi[aria-selected=true] small{color:#c3cad3}.pi[aria-selected=true] .n{background:var(--acc);color:#fff;border-color:var(--acc)}
+.pdet{background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:18px;display:grid;gap:12px;position:sticky;top:76px}
+.pdet .shot{width:100%}
+.pdet .shot img{max-height:46vh;object-fit:contain;background:#f0f2f5}
+.pdet h3{font-size:24px;font-weight:600;margin:0}
+.pdet .cols{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:20px}
+.pdet p{margin:0 0 8px;color:var(--soft);font-size:15px}
+.pdet ul{margin:0;padding-left:18px;font-size:14.5px}.pdet li{margin:3px 0}.pdet li::marker{color:var(--acc)}
+.pdet .yr{color:var(--soft);font-size:13px}
+@media(max-width:860px){.pv{grid-template-columns:minmax(0,1fr)}.pdet{display:none}}
+.lbf .full{max-width:none}.lbf .full p{margin:0 0 8px}.lbf .full ul{margin:6px 0 0;padding-left:18px;color:#e6ebf0}
+.lb.textonly .track{display:none}.lb.textonly .lbf{flex:1;align-items:flex-start;overflow:auto}
+@media(max-width:860px){.lbf{max-height:45vh;overflow:auto}}
+@media(min-width:861px){.pi small{display:none}.pi{min-height:42px;padding:7px 12px}#software h2{font-size:30px}#software .lead{font-size:16px;margin:8px 0 16px}.pdet .shot img{max-height:42vh}.pdet{padding:16px;gap:10px}#software{padding:24px 0 20px}#software .note{margin-top:14px}}
+@media(max-width:860px){.pi[aria-selected=true]{background:var(--bg);color:var(--ink);border-color:var(--line)}.pi[aria-selected=true] small{color:var(--soft)}.pi[aria-selected=true] .n{background:var(--alt);color:var(--ink);border-color:var(--line)}}
+.lb{background:#0b0f14}
+@media(min-width:861px){.pdet{grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);align-items:start;gap:20px}.pdet .shot img{max-height:none}.ptx h3{font-size:22px;margin:2px 0 8px}.ptx p{font-size:14.5px}.ptx ul{font-size:14px}.pdet:not(:has(.shot)) {grid-template-columns:minmax(0,1fr)}}
+.acc{display:grid;gap:8px;max-width:1100px}
+.ai{border:1px solid var(--line);border-radius:8px;background:var(--bg);overflow:hidden}
+.ah{width:100%;display:flex;align-items:center;gap:14px;text-align:left;padding:12px 16px;min-height:56px;border:0;background:transparent;color:var(--ink);font:inherit;cursor:pointer}
+.ah .n{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:var(--alt);border:1px solid var(--line);font-size:13px;font-weight:600}
+.ah .pt{flex:1}.ah b{display:block;font-size:16px;font-weight:600}.ah small{display:block;font-size:13px;color:var(--soft)}
+.ah .chev{flex:none;width:10px;height:10px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg);margin:0 4px 4px 0;transition:transform .2s}
+.ah[aria-expanded=true] .chev{transform:rotate(-135deg);margin-bottom:-4px}
+.ah[aria-expanded=true] .n{background:var(--acc);color:#fff;border-color:var(--acc)}
+.ah:hover{background:var(--alt)}.ah:focus-visible{outline:3px solid var(--acc);outline-offset:-3px}
+.ap{border-top:1px solid var(--line);padding:16px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:20px;align-items:start}
+.ap .shot{width:100%}.ap .shot img{display:block;width:100%;height:auto}
+.ap .ptx h3{font-size:20px;font-weight:600;margin:0 0 8px}.ap .ptx p{margin:0 0 8px;color:var(--soft);font-size:14.5px}
+.ap .ptx ul{margin:0;padding-left:18px;font-size:14.5px}.ap .ptx li{margin:3px 0}.ap .ptx li::marker{color:var(--acc)}
+.ap:not(:has(.shot)){grid-template-columns:minmax(0,1fr)}
+.ap[hidden]{display:none}
+@media(max-width:760px){.ap{grid-template-columns:minmax(0,1fr);padding:12px}.ah{padding:10px 12px}}
+a:focus-visible,button:focus-visible,.card:focus-visible,.ah:focus-visible,.pi:focus-visible{outline:3px solid var(--acc)!important;outline-offset:3px!important;border-radius:6px}
+@media(max-width:760px){
+ .hero{padding:16px 0 24px}.hg{gap:14px}.hi img{aspect-ratio:16/9}.hi figcaption{display:none}
+ .hero .kick{margin-bottom:8px;font-size:13px}.hero h1{font-size:28px}.hero .hl{font-size:15.5px;margin-top:10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+ .hero .cta{margin-top:16px}.hero .btn{min-height:42px;font-size:14px;padding:0 14px}.facts{display:none}
+ #progetti{padding-top:28px}#progetti h2{font-size:26px}#progetti .lead{font-size:15px;margin-top:6px}
+ .eng{display:flex;flex-wrap:wrap;gap:6px 14px;margin:14px 0 4px;padding-top:10px}.eng div{padding:0}.eng p{display:none}.eng b{font-size:13.5px;margin:0}
+ #progetti .wrap>p[style]{display:none}.filters{margin:14px 0 16px}
+}
+</style>
+<script>
+{
+const P=[
+ {id:'app-ricambi',t:'Catalogo ricambi 3D',y:'',c:'app',d:'Schermate dimostrative: prodotto, codici e prezzi sono inventati.',im:['app-ricambi-catalogo','app-ricambi-gestione','app-ricambi-kit']},
+ {id:'tool-config',t:'Configuratore online',y:'',c:'app',d:'Schermata dimostrativa: prodotto, codici e azienda sono inventati.',im:['tool-config']},
+ {id:'tool-dash',t:'Cruscotto progetti',y:'',c:'app',d:'Una sola schermata per sapere a che punto è ogni progetto: cosa è in progettazione, cosa aspetta l\'approvazione, cosa è stato rilasciato e chi ci sta lavorando. I dati arrivano direttamente dal vault, quindi sono sempre aggiornati senza che nessuno li compili. · Vede subito i progetti fermi in approvazione da troppi giorni · Revisioni e tavole della settimana a colpo d\'occhio · Zero fogli Excel da tenere aggiornati a mano',im:['tool-dash']},
+ {id:'tool-cerca',t:'CercaFile',y:'',c:'app',d:'Ricerca dei file tecnici su PC, server e vault PDM in un\'unica interfaccia, anche per proprietà: materiale, stato, progettista, descrizione. Più rapida e mirata della ricerca di Windows, con anteprima e accesso diretto alla cartella. · Cerca in PC, server e vault in una volta sola · Filtri sulle proprietà dei file, non solo sul nome · Apre, copia o porta alla cartella direttamente dai risultati',im:['tool-cerca']},
+ {id:'tool-codifica',t:'Codifica',y:'',c:'app',d:'Schermata dimostrativa: prodotti, codici, nomi e prezzi sono inventati.',im:['tool-codifica']},
+ {id:'tool-distinta',t:'Esporta distinta',y:'',c:'app',d:'Un clic e la distinta esce completa di tutto quello che serve a chi produce e a chi compra: descrizione, materiale, trattamento superficiale, spessore e sviluppo della lamiera, numero di pieghe, filetti, peso. Insieme escono anche i disegni: PDF delle tavole e DXF per il taglio laser con le linee di piega. · Sviluppo lamiera, pieghe e fori filettati letti dal modello · Distinta in Excel e disegni in una sola esportazione · Nessun dato ricopiato a mano',im:['tool-distinta']},
+ {id:'tool-aggiorna',t:'Aggiorna file',y:'',c:'app',d:'Un pulsante nella barra di SolidWorks che fa un lavoro che non si vede: con un clic il file aperto viene portato alle impostazioni standard dell\'ufficio. Compila le proprietà personalizzate, recupera dal PDM chi l\'ha creato e quando, corregge materiale e unità, aggiorna il cartiglio della tavola e salva tutto nella versione attuale. · Un clic sul file aperto, nessuna finestra da compilare · Rimette in ordine i file vecchi o arrivati da fornitori e clienti · Dati sempre aggiornati, quindi distinte e ricerche affidabili',im:['tool-aggiorna']},
+ {id:'tool-avvisi',t:'Avvisi automatici',y:'',c:'app',d:'Partono direttamente durante la progettazione: appena un progetto viene approvato o revisionato, il sistema capisce chi è coinvolto e avvisa le persone giuste. Gli acquisti sanno quali ordini aperti hanno la revisione vecchia, la produzione riceve il nuovo disegno, il magazzino sa cosa va a fine serie. · Nessuna comunicazione manuale da ricordare · Ogni reparto riceve solo quello che lo riguarda · Cosa è cambiato, rispetto a cosa, con la tavola allegata',im:['tool-avvisi']},
+ {id:'tool-ordine',t:'Invio disegni con l\'ordine',y:'',c:'app',d:'Dall\'ordine del gestionale al pacchetto per il fornitore, in automatico: per ogni riga trova nel vault la tavola all\'ultima revisione approvata, aggiunge DXF e STEP dove servono, prepara un riepilogo Excel e l\'email. Se un codice ha una revisione in approvazione, lo segnala prima di spedire. · Il fornitore riceve sempre la revisione giusta · Pacchetto ZIP ordinato con riepilogo di codici e revisioni · Elimina la ricerca e l\'allegato manuale dei disegni',im:['tool-ordine']},
+ {id:'stufa',t:'Stufa a pellet',y:2026,c:'prodotti',f:1,d:'Render ambientato di una stufa a pellet a colonna in tre finiture: bronzo, bianco e nero. Stessa scena e stessa luce, per confrontare le varianti di colore.',im:['stufa-bronzo','stufa-bianco','stufa-nero']},
+ {id:'cantilever-esterno',t:'Cantilever per esterni',y:2018,c:'stoccaggio',d:'Scaffalatura cantilever per esterni con tettoia, per lo stoccaggio di tubi, profilati e pannelli all\'aperto.',im:['cantilever-esterno'],cr:'Disegno SolidWorks, render Visualize'},
+ {id:'cantilever-config',t:'Cantilever configurabile',y:2018,c:'stoccaggio',d:'Cantilever bifronte a moduli: altezze, bracci e campate cambiano a configurazione.',im:['cantilever-config-1','cantilever-config-2'],cr:'Disegno SolidWorks, render Visualize'},
+ {id:'totem',t:'Totem controllo accessi',y:'2018–19',c:'prodotti',d:'Dal render al prodotto finito: due versioni del totem per il controllo accessi e la foto del primo esemplare realizzato.',im:['totem-1','totem-2','totem-realizzato']},
+ {id:'cantilever-mezzanino',t:'Cantilever con soppalco',y:2018,c:'stoccaggio',d:'Cantilever su due livelli con soppalco praticabile tra le file.',im:['cantilever-mezzanino'],cr:'Disegno SolidWorks, render Visualize'},
+ {id:'tyre-mezzanino',t:'Soppalco portagomme',y:2018,c:'stoccaggio',d:'Scaffalatura portagomme su due livelli con soppalco e scala di accesso.',im:['tyre-mezzanino'],cr:'Disegno SolidWorks, render Visualize'},
+ {id:'cantilever-grigliato',t:'Cantilever con piani in grigliato',y:2018,c:'stoccaggio',d:'Cantilever con piani di carico in grigliato d\'acciaio.',im:['cantilever-grigliato']},
+ {id:'shop-shelving',t:'Arredo per negozio',y:2018,c:'stoccaggio',d:'Sistema espositivo a muro per negozio e officina, con pannelli forati, ganci e ripiani.',im:['shop-shelving-1','shop-shelving-2'],cr:'Disegno SolidWorks, render Visualize, alcuni componenti da GrabCAD'},
+ {id:'portagomme',t:'Scaffalatura portagomme',y:2017,c:'stoccaggio',d:'Scaffalatura per pneumatici configurabile da un foglio Excel collegato al modello.',im:['portagomme-2','portagomme-3','portagomme-1']},
+ {id:'transformer',t:'Trasformatore',y:2020,c:'prodotti',d:'Modello di un nuovo trasformatore in cassa con alette di raffreddamento.',im:['transformer']},
+ {id:'recycle-bottle',t:'Macchina per il riciclo delle bottiglie',y:2018,c:'prodotti',d:'Macchina per la raccolta delle bottiglie in plastica con display frontale.',im:['recycle-bottle']},
+ {id:'vetrinetta',t:'Vetrinetta in lamiera',y:2017,c:'prodotti',d:'Vetrinetta espositiva in lamiera con ante in vetro.',im:['vetrinetta']},
+];
+const C=[['tutti','Tutti'],['stoccaggio','Stoccaggio industriale'],['prodotti','Prodotti e macchine']];
+const L={stoccaggio:'Stoccaggio',prodotti:'Prodotto',modellazione:'Studio'};
+const grid=document.getElementById('grid'),fil=document.getElementById('filters');
+let cur='tutti';
+fil.innerHTML=C.map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${k===cur}">${n}</button>`).join('');
+function draw(){
+  const list=P.filter(p=>p.c!=='app'&&(cur==='tutti'||p.c===cur));
+  grid.innerHTML=list.map((p,i)=>`<button type="button" class="card${p.f&&cur==='tutti'?' feat':''}" data-id="${p.id}">
+    <div class="ph"><img src="img/th/${p.im[0]}.jpg" width="900" height="675" alt="${p.t}" loading="${i<3?'eager':'lazy'}"></div>
+    <div class="tx"><h3>${p.t}</h3><p>${p.d}</p><div class="meta"><span class="c">${L[p.c]}</span><span>${p.y}</span>${p.im.length>1?`<span>${p.im.length} immagini</span>`:''}</div></div></button>`).join('');
+}
+fil.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;fil.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));draw();});
+draw();
+
+const lb=document.getElementById('lb'),tr=document.getElementById('track'),cnt=document.getElementById('cnt');
+let last=null;
+function open(id){
+  const p=P.find(x=>x.id===id);if(!p)return;
+  document.getElementById('lbt').textContent=p.t+(p.y?' · '+p.y:'');
+  document.getElementById('lbd').innerHTML=(p.c==='app'&&p.id.startsWith('pv-')?'<div class="full">'+p.d+'</div>':p.d)+(p.cr?` <br><small>${p.cr}</small>`:'');
+  tr.innerHTML=p.im.map(s=>`<figure><img src="img/${s}.jpg" alt="${p.t}"></figure>`).join('');
+  tr.scrollLeft=0;
+  const multi=p.im.length>1;
+  document.querySelector('.lbn').style.display=multi?'flex':'none';
+  upd();lb.classList.remove('textonly');lb.classList.add('on');document.body.style.overflow='hidden';document.getElementById('lbx').focus();
+}
+function close(){lb.classList.remove('on');document.body.style.overflow='';last&&last.focus();}
+function idx(){return Math.round(tr.scrollLeft/(tr.clientWidth||1));}
+function upd(){cnt.textContent=(idx()+1)+' / '+tr.children.length;}
+function go(d){const n=Math.max(0,Math.min(tr.children.length-1,idx()+d));tr.children[n].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});}
+grid.addEventListener('click',e=>{const c=e.target.closest('.card');if(c){last=c;open(c.dataset.id);}});
+document.querySelectorAll('.shot,.shot2').forEach(b=>b.addEventListener('click',()=>{last=b;open(b.dataset.id);}));
+document.getElementById('lbx').addEventListener('click',close);
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.getElementById('next').addEventListener('click',()=>go(1));
+tr.addEventListener('scroll',upd,{passive:true});
+document.addEventListener('keydown',e=>{if(!lb.classList.contains('on'))return;if(e.key==='Escape')close();if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1);});
+
+
+const V=['progetti','programmi','contatti'];
+function show(){let h=location.hash.slice(1);let v=V.includes(h)?h:(h==='software'?'programmi':(h==='chi-sono'?'contatti':'progetti'));
+ document.querySelectorAll('section[data-v]').forEach(x=>x.classList.toggle('on',x.dataset.v===v));
+ document.querySelectorAll('[data-go]').forEach(a=>a.toggleAttribute('aria-current',a.dataset.go===v)&&a.setAttribute('aria-current','page'));
+ window.scrollTo(0,0);}
+addEventListener('hashchange',show);show();
+
+const PD={"tool-dash": {"h": "Cruscotto progetti", "yr": "Controllo dello stato", "ps": ["Una sola schermata per sapere a che punto è ogni progetto: cosa è in progettazione, cosa aspetta l'approvazione, cosa è stato rilasciato e chi ci sta lavorando. I dati arrivano direttamente dal vault, quindi sono sempre aggiornati senza che nessuno li compili."], "ul": "<li>Vede subito i progetti fermi in approvazione da troppi giorni</li><li>Revisioni e tavole della settimana a colpo d'occhio</li><li>Zero fogli Excel da tenere aggiornati a mano</li>", "tags": "<span>SolidWorks PDM</span><span>Dashboard</span>", "im": ["tool-dash"]}, "tool-codifica": {"h": "Codifica", "yr": "Pulsante dentro SolidWorks", "ps": ["Lavora direttamente sul 3D: si seleziona un sottoassieme nell'albero di SolidWorks, si preme Codifica e in un'unica finestra si assegnano il codice a lui e, se serve, a tutti i figli. Le tavole vengono copiate e rinominate insieme ai modelli, e il componente nuovo prende subito il posto del vecchio nell'assieme aperto."], "ul": "<li>Codici presi dalla prossima numerazione libera nel PDM</li><li>Tavole copiate e rinominate insieme ai modelli</li><li>Riduce in modo sensibile i tempi di creazione delle varianti</li>", "tags": "<span>SolidWorks API</span><span>Add-in C#</span><span>SolidWorks PDM</span>", "im": ["tool-codifica"]}, "tool-aggiorna": {"h": "Aggiorna file", "yr": "Pulsante dentro SolidWorks", "ps": ["Un pulsante nella barra di SolidWorks che fa un lavoro che non si vede: con un clic il file aperto viene portato alle impostazioni standard dell'ufficio. Compila le proprietà personalizzate, recupera dal PDM chi l'ha creato e quando, corregge materiale e unità, aggiorna il cartiglio della tavola e salva tutto nella versione attuale."], "ul": "<li>Un clic sul file aperto, nessuna finestra da compilare</li><li>Rimette in ordine i file vecchi o arrivati da fornitori e clienti</li><li>Dati sempre aggiornati, quindi distinte e ricerche affidabili</li>", "tags": "<span>SolidWorks API</span><span>Add-in C#</span><span>SolidWorks PDM</span>", "im": ["tool-aggiorna"]}, "tool-distinta": {"h": "Esporta distinta", "yr": "Pulsante dentro SolidWorks", "ps": ["Un clic e la distinta esce completa di tutto quello che serve a chi produce e a chi compra: descrizione, materiale, trattamento superficiale, spessore e sviluppo della lamiera, numero di pieghe, filetti, peso. Insieme escono anche i disegni: PDF delle tavole e DXF per il taglio laser con le linee di piega."], "ul": "<li>Sviluppo lamiera, pieghe e fori filettati letti dal modello</li><li>Distinta in Excel e disegni in una sola esportazione</li><li>Nessun dato ricopiato a mano</li>", "tags": "<span>SolidWorks API</span><span>Add-in C#</span><span>Excel</span><span>DXF</span>", "im": ["tool-distinta"]}, "tool-avvisi": {"h": "Avvisi automatici", "yr": "Revisioni e sostituzioni", "ps": ["Partono direttamente durante la progettazione: appena un progetto viene approvato o revisionato, il sistema capisce chi è coinvolto e avvisa le persone giuste. Gli acquisti sanno quali ordini aperti hanno la revisione vecchia, la produzione riceve il nuovo disegno, il magazzino sa cosa va a fine serie."], "ul": "<li>Nessuna comunicazione manuale da ricordare</li><li>Ogni reparto riceve solo quello che lo riguarda</li><li>Cosa è cambiato, rispetto a cosa, con la tavola allegata</li>", "tags": "<span>SolidWorks PDM</span><span>Servizio Windows</span><span>Email</span>", "im": ["tool-avvisi"]}, "tool-ordine": {"h": "Invio disegni con l'ordine", "yr": "Ordini a fornitore", "ps": ["Dall'ordine del gestionale al pacchetto per il fornitore, in automatico: per ogni riga trova nel vault la tavola all'ultima revisione approvata, aggiunge DXF e STEP dove servono, prepara un riepilogo Excel e l'email. Se un codice ha una revisione in approvazione, lo segnala prima di spedire."], "ul": "<li>Il fornitore riceve sempre la revisione giusta</li><li>Pacchetto ZIP ordinato con riepilogo di codici e revisioni</li><li>Elimina la ricerca e l'allegato manuale dei disegni</li>", "tags": "<span>SolidWorks PDM</span><span>Gestionale</span><span>C#</span><span>Email</span>", "im": ["tool-ordine"]}, "tool-cerca": {"h": "CercaFile", "yr": "Ricerca file tecnici", "ps": ["Ricerca dei file tecnici su PC, server e vault PDM in un'unica interfaccia, anche per proprietà: materiale, stato, progettista, descrizione. Più rapida e mirata della ricerca di Windows, con anteprima e accesso diretto alla cartella."], "ul": "<li>Cerca in PC, server e vault in una volta sola</li><li>Filtri sulle proprietà dei file, non solo sul nome</li><li>Apre, copia o porta alla cartella direttamente dai risultati</li>", "tags": "<span>Node.js</span><span>Servizio Windows</span><span>Formati CAD</span><span>Interfaccia web</span>", "im": ["tool-cerca"]}, "tool-config": {"h": "Configuratore online", "yr": "Sito web del cliente", "ps": ["Il cliente, direttamente dal sito dell'azienda, sceglie misure, finiture e accessori e vede il suo prodotto in 3D cambiare a ogni scelta. Il prodotto configurato non è solo un'immagine: nasce dal modello di progetto e ha già la sua distinta con tutti i pezzi, le tavole, i PDF, i DXF per il taglio e il modello 3D."], "ul": "<li>Dalla richiesta del cliente alla produzione senza riprogettare nulla</li><li>Ogni configurazione ha codici, distinta e disegni pronti</li><li>Solo combinazioni valide: le regole del progetto guidano le scelte</li>", "tags": "<span>three.js</span><span>SolidWorks API</span><span>Configurazioni</span><span>Web</span>", "im": ["tool-config"]}, "app-ricambi": {"h": "Catalogo ricambi 3D", "yr": "Applicazione Windows e web", "ps": ["Dagli assiemi approvati nel PDM nascono da sole le pagine web dei ricambi, con esploso 3D interattivo, codici, prezzi dal gestionale e kit con le regole di compatibilità per revisione. Funziona perché i modelli sono completi: ogni componente è una parte vera con il suo codice."], "ul": "<li>Nessun catalogo da disegnare a mano: si genera dal progetto</li><li>Il cliente clicca il pezzo nel 3D e lo trova in elenco</li><li>Mostra solo i kit compatibili con la sua revisione</li>", "tags": "<span>C# .NET</span><span>SolidWorks PDM</span><span>GLB</span><span>three.js</span>", "im": ["app-ricambi-catalogo", "app-ricambi-gestione", "app-ricambi-kit"]}, "macro": {"h": "Macro", "yr": "Macro VBA per SolidWorks", "ps": ["<b>Tavole automatiche per configurazione (2021).</b> Si sceglie il formato del foglio e SolidWorks crea da solo la prima tavola. La macro si mette in pausa per aggiungere note, blocchi o sistemare le quote; confermato, genera una tavola per ogni configurazione padre della parte usando la prima come modello.", "<b>Sort Design Tree (2024).</b> Riordina in ordine alfabetico i componenti nell'albero di un assieme, anche dentro cartelle e sottocartelle, mantenendo in ordine di numero le istanze dello stesso componente."], "ul": "<li>Messa in tavola di tutte le configurazioni in un solo passaggio</li><li>Albero degli assiemi sempre ordinato e leggibile</li>", "tags": "<span>SolidWorks API</span><span>VBA</span>", "im": []}};
+const ahs=[...document.querySelectorAll('.ah')];
+function body(k){const d=PD[k];return (d.im.length?`<button type="button" class="shot" data-k="${k}" aria-label="Ingrandisci la schermata"><img src="img/${d.im[0]}.jpg" alt="Schermata dimostrativa di ${d.h}"><span>${d.im.length>1?d.im.length+' schermate':'Ingrandisci'}</span></button>`:'')+
+ `<div class="ptx">${d.ps.map(x=>'<p>'+x+'</p>').join('')}<ul>${d.ul}</ul><div class="tags" style="margin-top:10px">${d.tags}</div></div>`;}
+function sheet(k){const d=PD[k];P.push({id:'pv-'+k,t:d.h,y:'',c:'app',d:'',im:d.im});open('pv-'+k);P.pop();document.getElementById('lbd').innerHTML='';}
+function toggle(btn){const k=btn.dataset.k,pan=document.getElementById('ap-'+k),was=btn.getAttribute('aria-expanded')==='true';
+ ahs.forEach(o=>{o.setAttribute('aria-expanded','false');const q=document.getElementById('ap-'+o.dataset.k);q.hidden=true;q.innerHTML='';});
+ if(!was){pan.innerHTML=body(k);pan.hidden=false;btn.setAttribute('aria-expanded','true');
+  const y=btn.getBoundingClientRect().top+scrollY-70;scrollTo({top:y,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});}}
+ahs.forEach(b=>b.addEventListener('click',()=>toggle(b)));
+document.querySelector('.acc').addEventListener('click',e=>{const sh=e.target.closest('.shot');if(sh){last=sh;sheet(sh.dataset.k);}});
+}
+</script>
+</body>
+</html>
